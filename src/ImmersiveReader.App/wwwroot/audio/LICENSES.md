@@ -8,9 +8,9 @@
 
 | Тег | Очікуваний шлях файлу | Тривалість / Канали | Автор | Джерело (URL) | Ліцензія | Статус |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `rain_light` | `wwwroot/audio/env/rain_light.m4a` (або `.mp3`) | 20–30 с, моно | _заповнити після додавання_ | _заповнити URL (Freesound CC0 / OpenGameArt)_ | CC0 1.0 | Очікує файл користувача |
-| `city_traffic` | `wwwroot/audio/env/city_traffic.m4a` (або `.mp3`) | 20–30 с, моно | _заповнити після додавання_ | _заповнити URL_ | CC0 1.0 | Очікує файл користувача |
-| `fireplace` | `wwwroot/audio/env/fireplace.m4a` (або `.mp3`) | 20–30 с, моно | _заповнити після додавання_ | _заповнити URL_ | CC0 1.0 | Очікує файл користувача |
-| `wind_howling` | `wwwroot/audio/env/wind_howling.m4a` (або `.mp3`) | 20–30 с, моно | _заповнити після додавання_ | _заповнити URL_ | CC0 1.0 | Очікує файл користувача |
-| `calm_cozy` | `wwwroot/audio/mood/calm_cozy.m4a` (або `.mp3`) | 20–30 с, моно | _заповнити після додавання_ | _заповнити URL_ | CC0 1.0 | Очікує файл користувача |
-| `melancholy_drama` | `wwwroot/audio/mood/melancholy_drama.m4a` (або `.mp3`) | 20–30 с, моно | _заповнити після додавання_ | _заповнити URL_ | CC0 1.0 | Очікує файл користувача |
+| `rain_light` | `wwwroot/audio/env/rain_light.m4a` (або `.mp3`) | 20–30 с, моно | _The Relaxed Guy_ | _https://youtu.be/q76bMs-NwRk_ | CC0 1.0 | Очікує файл користувача |
+| `city_traffic` | `wwwroot/audio/env/city_traffic.m4a` (або `.mp3`) | 20–30 с, моно | _Nomadic Ambience_ | _https://youtu.be/fh3EdeGNKus_ | CC0 1.0 | Очікує файл користувача |
+| `fireplace` | `wwwroot/audio/env/fireplace.m4a` (або `.mp3`) | 20–30 с, моно | _Fireplace 4K_ | _https://youtu.be/2wYtJwDkKIk_ | CC0 1.0 | Очікує файл користувача |
+| `wind_howling` | `wwwroot/audio/env/wind_howling.m4a` (або `.mp3`) | 20–30 с, моно | _Outdoor Therapy_ | _https://youtu.be/Y72WPpPc_Lw_ | CC0 1.0 | Очікує файл користувача |
+| `calm_cozy` | `wwwroot/audio/mood/calm_cozy.m4a` (або `.mp3`) | 20–30 с, моно | _Cozy Rain_ | _https://youtu.be/6bPN0JyGfA4_ | CC0 1.0 | Очікує файл користувача |
+| `melancholy_drama` | `wwwroot/audio/mood/melancholy_drama.m4a` (або `.mp3`) | 20–30 с, моно | _n Beats_ | _https://youtu.be/eO71DzhSHU8_ | CC0 1.0 | Очікує файл користувача |

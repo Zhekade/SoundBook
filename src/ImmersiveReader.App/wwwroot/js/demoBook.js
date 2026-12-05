@@ -14,8 +14,8 @@
  * За відсутності URL система нічого не вигадує і чесно показує попередження в консолі та Debug HUD.
  */
 export const USER_DEMO_PREVIEW_URLS = {
-  ridersOnTheStorm: "",
-  tomSawyer: ""
+  ridersOnTheStorm: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ba/1d/59/ba1d598c-e369-bb90-178d-de4be5ec642b/mzaf_14953698594657028707.plus.aac.p.m4a",
+  tomSawyer: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/ee/57/91ee5792-055c-dc77-8106-8c445f0fe135/mzaf_7108802000031123204.plus.aac.p.m4a"
 };
 
 function stripHtmlTags(html) {

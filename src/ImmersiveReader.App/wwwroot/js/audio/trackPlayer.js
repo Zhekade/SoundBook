@@ -325,18 +325,18 @@ export class TrackPlayer {
       this.elementRafId = requestAnimationFrame(tick);
     };
 
-    this.audioEl.play()
+    return this.audioEl.play()
       .then(() => {
-        if (this.activeSessionId !== sessionId) return;
+        if (this.activeSessionId !== sessionId) return false;
         this.elementRafId = requestAnimationFrame(tick);
         this.onStateChange();
+        return true;
       })
       .catch((err) => {
         this.lastWarning = `Не вдалося запустити <audio>: ${err?.message || err}`;
         cleanup(true);
+        return false;
       });
-
-    return true;
   }
 
   /**

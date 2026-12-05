@@ -97,6 +97,8 @@ export class AudioEngine {
 
     /** @type {Set<string>} */
     this.playedTriggers = new Set();
+    /** @type {Set<string>} */
+    this.inFlightTriggers = new Set();
 
     this.trackPlayer = new TrackPlayer({
       forceElementMode,
@@ -411,14 +413,26 @@ export class AudioEngine {
         (t.role === "playing_in_scene" || t.role === "character_memory")
     );
 
-    if (autoTrigger && !this.playedTriggers.has(autoTrigger.triggerId)) {
-      this.playedTriggers.add(autoTrigger.triggerId);
+    if (
+      autoTrigger &&
+      !this.playedTriggers.has(autoTrigger.triggerId) &&
+      !this.inFlightTriggers.has(autoTrigger.triggerId)
+    ) {
       const track = resolvedTracks[autoTrigger.triggerId];
       const roleScale = autoTrigger.role === "character_memory" ? 0.65 : 1.0;
-      await this.trackPlayer.play(this.ctx, this.masterLimiter, autoTrigger, track, {
-        isManual: false,
-        roleScale
-      });
+      this.inFlightTriggers.add(autoTrigger.triggerId);
+      try {
+        const started = await this.trackPlayer.play(this.ctx, this.masterLimiter, autoTrigger, track, {
+          isManual: false,
+          roleScale
+        });
+        // Пропущена (без previewUrl) або невдала пісня НЕ додається у playedTriggers
+        if (started) {
+          this.playedTriggers.add(autoTrigger.triggerId);
+        }
+      } finally {
+        this.inFlightTriggers.delete(autoTrigger.triggerId);
+      }
     }
 
     this.onUpdate();
@@ -431,11 +445,13 @@ export class AudioEngine {
     if (!this.isUnlocked()) {
       await this.unlockAndStart();
     }
-    this.playedTriggers.add(trigger.triggerId);
-    await this.trackPlayer.play(this.ctx, this.masterLimiter, trigger, track, {
+    const started = await this.trackPlayer.play(this.ctx, this.masterLimiter, trigger, track, {
       isManual: true,
       roleScale: 1.0
     });
+    if (started) {
+      this.playedTriggers.add(trigger.triggerId);
+    }
     this.onUpdate();
   }
 

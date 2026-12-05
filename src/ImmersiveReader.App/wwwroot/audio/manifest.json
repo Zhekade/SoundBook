@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "env": {
+    "rain_light": {
+      "label": "Легкий дощ",
+      "zone": "outside",
+      "sources": ["/audio/env/rain_light.m4a", "/audio/env/rain_light.mp3"]
+    },
+    "rain_heavy": {
+      "label": "Сильна злива",
+      "zone": "outside",
+      "sources": ["/audio/env/rain_heavy.m4a", "/audio/env/rain_heavy.mp3"]
+    },
+    "thunderstorm": {
+      "label": "Гроза",
+      "zone": "outside",
+      "sources": ["/audio/env/thunderstorm.m4a", "/audio/env/thunderstorm.mp3"]
+    },
+    "wind_howling": {
+      "label": "Шквальний вітер",
+      "zone": "outside",
+      "sources": ["/audio/env/wind_howling.m4a", "/audio/env/wind_howling.mp3"]
+    },
+    "city_traffic": {
+      "label": "Вулиця міста",
+      "zone": "outside",
+      "sources": ["/audio/env/city_traffic.m4a", "/audio/env/city_traffic.mp3"]
+    },
+    "river_stream": {
+      "label": "Течія річки",
+      "zone": "outside",
+      "sources": ["/audio/env/river_stream.m4a", "/audio/env/river_stream.mp3"]
+    },
+    "forest_day": {
+      "label": "Денний ліс",
+      "zone": "outside",
+      "sources": ["/audio/env/forest_day.m4a", "/audio/env/forest_day.mp3"]
+    },
+    "night_crickets": {
+      "label": "Нічні цвіркуни",
+      "zone": "outside",
+      "sources": ["/audio/env/night_crickets.m4a", "/audio/env/night_crickets.mp3"]
+    },
+    "fireplace": {
+      "label": "Камін у кімнаті",
+      "zone": "inside",
+      "sources": ["/audio/env/fireplace.m4a", "/audio/env/fireplace.mp3"]
+    },
+    "scifi_hum": {
+      "label": "Гул станції",
+      "zone": "inside",
+      "sources": ["/audio/env/scifi_hum.m4a", "/audio/env/scifi_hum.mp3"]
+    }
+  },
+  "mood": {
+    "calm_cozy": {
+      "label": "Спокій і затишок",
+      "sources": ["/audio/mood/calm_cozy.m4a", "/audio/mood/calm_cozy.mp3"]
+    },
+    "melancholy_drama": {
+      "label": "Меланхолія",
+      "sources": ["/audio/mood/melancholy_drama.m4a", "/audio/mood/melancholy_drama.mp3"]
+    },
+    "mystery_tension": {
+      "label": "Містика і напруга",
+      "sources": ["/audio/mood/mystery_tension.m4a", "/audio/mood/mystery_tension.mp3"]
+    },
+    "retro_synthwave": {
+      "label": "Ретро-синтвейв",
+      "sources": ["/audio/mood/retro_synthwave.m4a", "/audio/mood/retro_synthwave.mp3"]
+    },
+    "action_chase": {
+      "label": "Динаміка і погоня",
+      "sources": ["/audio/mood/action_chase.m4a", "/audio/mood/action_chase.mp3"]
+    },
+    "silence": {
+      "label": "Тиша",
+      "special": true,
+      "sources": []
+    }
+  },
+  "roles": [
+    "playing_in_scene",
+    "character_memory",
+    "passing_mention"
+  ]
+}

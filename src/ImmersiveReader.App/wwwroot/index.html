@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookSound — Зріз 1a (Тестовий стенд аудіорушія)</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body data-theme="dark">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btnUnlockSound" class="btn-sound-primary" type="button">
+        🔊 Увімкнути звук
+      </button>
+      <span id="bookTitleBadge" class="book-badge">BookSound 1a</span>
+      <span id="sceneBadge" class="scene-pill">Очікування...</span>
+      <span id="indoorBadge" class="indoor-pill" hidden>🪟 За вікном (LPF 480 Гц)</span>
+    </div>
+
+    <div class="topbar-right">
+      <button id="btnFontDec" type="button" title="Зменшити шрифт">A−</button>
+      <button id="btnFontInc" type="button" title="Збільшити шрифт">A+</button>
+      <button id="btnTheme" type="button">Тема: Ніч</button>
+      <button id="btnToggleGuide" type="button">Лінія 35vh</button>
+      <button id="btnToggleHud" type="button">HUD</button>
+    </div>
+  </header>
+
+  <!-- Візуальний індикатор вікна фокусу 25%..45% і лінії 35vh -->
+  <div id="focusGuide" class="focus-guide">
+    <div class="focus-guide-center"></div>
+    <span class="focus-guide-label">Лінія фокусу 35vh (зона 25%–45%)</span>
+  </div>
+
+  <div class="workspace">
+    <main class="reader-column" id="readerColumn" aria-label="Текст демонстраційного розділу">
+      <!-- Абзаци рендеряться з demoBook.js -->
+    </main>
+
+    <aside id="hudSidebar" class="hud-sidebar" aria-label="Мікшер та діагностика">
+      <section class="panel-card">
+        <h2 class="panel-title">
+          <span>Мікшер шарів</span>
+          <button id="btnMute" type="button">Mute</button>
+        </h2>
+
+        <div class="slider-row">
+          <label class="slider-label" for="sliderEnv">
+            <span>Шар 1: Оточення (env)</span>
+            <span id="valEnv">75%</span>
+          </label>
+          <input id="sliderEnv" type="range" min="0" max="100" value="75" />
+        </div>
+
+        <div class="slider-row">
+          <label class="slider-label" for="sliderMood">
+            <span>Шар 2: Настрій (mood)</span>
+            <span id="valMood">65%</span>
+          </label>
+          <input id="sliderMood" type="range" min="0" max="100" value="65" />
+        </div>
+
+        <div class="slider-row">
+          <label class="slider-label" for="sliderSong">
+            <span>Шар 3: Пісні з книги</span>
+            <span id="valSong">85%</span>
+          </label>
+          <input id="sliderSong" type="range" min="0" max="100" value="85" />
+        </div>
+      </section>
+
+      <section class="panel-card now-playing-box">
+        <h2 class="panel-title">
+          <span>Шар 3: Пісня у сцені</span>
+          <button id="btnStopSong" type="button" hidden>Зупинити</button>
+        </h2>
+        <div id="nowPlayingTitle" class="now-playing-title">Немає активного треку</div>
+        <div id="nowPlayingMeta" style="color: var(--text-secondary); font-size: 0.78rem;">
+          Режим: очікування
+        </div>
+        <div class="progress-track">
+          <div id="songProgressBar" class="progress-fill"></div>
+        </div>
+        <div id="trackWarningBanner" class="warning-banner" hidden></div>
+
+        <details style="margin-top: 0.55rem; font-size: 0.78rem;">
+          <summary style="cursor: pointer; color: var(--text-secondary);">
+            Підставити previewUrl для тесту в сесії
+          </summary>
+          <div class="url-config-group">
+            <label for="inputUrlP3">Абзац [3] (passing_mention — The Doors):</label>
+            <input id="inputUrlP3" type="url" placeholder="https://audio-ssl.itunes.apple.com/..." />
+            <label for="inputUrlP14">Абзац [14] (playing_in_scene — Rush):</label>
+            <input id="inputUrlP14" type="url" placeholder="https://audio-ssl.itunes.apple.com/..." />
+            <button id="btnApplyUrls" type="button">Застосувати URL</button>
+          </div>
+        </details>
+      </section>
+
+      <section class="panel-card">
+        <h2 class="panel-title">
+          <span>Debug HUD (Зріз 1a)</span>
+          <button id="btnResetTriggers" type="button" title="Очистити playedTriggers">Скинути ♪</button>
+        </h2>
+
+        <div class="debug-grid">
+          <div class="debug-row">
+            <span class="debug-key">AudioContext:</span>
+            <span id="dbgCtx" class="debug-val">uninitialized</span>
+          </div>
+          <div class="debug-row">
+            <span class="debug-key">Абзац (акт / канд):</span>
+            <span id="dbgPara" class="debug-val">#0 / #0</span>
+          </div>
+          <div class="debug-row">
+            <span class="debug-key">Скрол / дебаунс:</span>
+            <span id="dbgScroll" class="debug-val">0 px/s (500 мс)</span>
+          </div>
+          <div class="debug-row">
+            <span class="debug-key">Сцена:</span>
+            <span id="dbgScene" class="debug-val">—</span>
+          </div>
+          <div class="debug-row">
+            <span class="debug-key">outdoorLPF:</span>
+            <span id="dbgLpf" class="debug-val">20000 Гц (OFF)</span>
+          </div>
+          <div class="debug-row">
+            <span class="debug-key">Ducking (env / mood):</span>
+            <span id="dbgDuck" class="debug-val">1.00 / 1.00</span>
+          </div>
+          <div class="debug-row">
+            <span class="debug-key">LRU Буфери (макс 5):</span>
+            <span id="dbgLruCount" class="debug-val">0 / 5</span>
+          </div>
+          <div id="dbgVoicesBox" class="debug-list">Активні голоси: немає</div>
+          <div id="dbgLruBox" class="debug-list">Кеш LRU: порожній</div>
+          <div id="dbgTriggersBox" class="debug-list">playedTriggers (0): —</div>
+          <div id="dbgMissingBox" class="warning-banner" hidden></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

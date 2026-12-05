@@ -1,0 +1,432 @@
+:root {
+  --bg-page: #111318;
+  --bg-surface: #1a1d26;
+  --bg-surface-elevated: #232734;
+  --text-primary: #e7e3d8;
+  --text-secondary: #a1a6b5;
+  --text-muted: #6f7587;
+  --accent: #dfa055;
+  --accent-soft: rgba(223, 160, 85, 0.14);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --ok: #4cc38a;
+  --warn: #f0b44c;
+  --reader-font-size: 1.2rem;
+}
+
+body[data-theme="sepia"] {
+  --bg-page: #f4ecd8;
+  --bg-surface: #eadec3;
+  --bg-surface-elevated: #e1d2b2;
+  --text-primary: #2d241b;
+  --text-secondary: #5e4f3e;
+  --text-muted: #84725d;
+  --accent: #9c5319;
+  --accent-soft: rgba(156, 83, 25, 0.12);
+  --border-subtle: rgba(45, 36, 27, 0.14);
+}
+
+body[data-theme="light"] {
+  --bg-page: #f7f8fa;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #eef0f5;
+  --text-primary: #1a1d24;
+  --text-secondary: #4e5565;
+  --text-muted: #767e91;
+  --accent: #2c66b8;
+  --accent-soft: rgba(44, 102, 184, 0.1);
+  --border-subtle: rgba(26, 29, 36, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Верхня панель керування */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1.1rem;
+  background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.book-badge {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.scene-pill {
+  font-size: 0.8rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: var(--bg-surface-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.indoor-pill {
+  font-size: 0.76rem;
+  padding: 0.24rem 0.55rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.indoor-pill[hidden] {
+  display: none;
+}
+
+/* Кнопки */
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  border-radius: 8px;
+  padding: 0.42rem 0.78rem;
+  font-size: 0.85rem;
+  transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-sound-primary {
+  background: var(--accent);
+  color: #111318;
+  font-weight: 600;
+  border-color: transparent;
+}
+
+.btn-sound-primary.is-active {
+  background: var(--ok);
+  color: #091811;
+}
+
+/* Опорна візуальна зона фокусу 25%..45% та лінія 35vh (вмикається в Debug HUD) */
+.focus-guide {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 25vh;
+  height: 20vh;
+  pointer-events: none;
+  z-index: 15;
+  border-top: 1px dashed rgba(223, 160, 85, 0.28);
+  border-bottom: 1px dashed rgba(223, 160, 85, 0.28);
+  background: rgba(223, 160, 85, 0.03);
+}
+
+.focus-guide[hidden] {
+  display: none;
+}
+
+.focus-guide-center {
+  position: absolute;
+  top: 50%; /* рівно 35vh від верху екрана */
+  left: 0;
+  right: 0;
+  border-top: 1px solid rgba(76, 195, 138, 0.55);
+}
+
+.focus-guide-label {
+  position: absolute;
+  top: calc(50% - 1.2rem);
+  left: 0.75rem;
+  font-size: 0.7rem;
+  color: var(--ok);
+  background: var(--bg-surface);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+/* Основна розкладка: текст книги + бічна панель мікшера й Debug HUD */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 1.5rem;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.workspace:has(.hud-sidebar[hidden]) {
+  grid-template-columns: 1fr;
+}
+
+/* Контейнер тексту з обов'язковими відступами 28vh зверху та 65vh знизу */
+.reader-column {
+  max-width: 68ch;
+  width: 100%;
+  margin: 0 auto;
+  padding-top: 28vh;
+  padding-bottom: 65vh;
+}
+
+.reader-paragraph {
+  position: relative;
+  margin: 0 0 1.35rem 0;
+  padding: 0.65rem 0.95rem 0.65rem 1.15rem;
+  border-left: 3px solid transparent;
+  border-radius: 0 8px 8px 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: var(--reader-font-size);
+  line-height: 1.75;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.reader-paragraph:hover {
+  background: rgba(128, 128, 128, 0.05);
+}
+
+.reader-paragraph.is-active {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.reader-paragraph.is-heading {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: calc(var(--reader-font-size) * 1.38);
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 1.6rem;
+}
+
+.para-index-tag {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-right: 0.5rem;
+  user-select: none;
+}
+
+/* Кнопка пісні ♪ біля абзацу */
+.song-cue-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+  padding: 0.3rem 0.68rem;
+  border-radius: 999px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.8rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+.song-cue-chip.is-passing {
+  border-style: dashed;
+  color: var(--text-secondary);
+  border-color: var(--border-subtle);
+}
+
+.song-cue-chip:hover {
+  background: var(--accent);
+  color: #111318;
+}
+
+/* Права панель: Мікшер + Now Playing + Debug HUD */
+.hud-sidebar {
+  position: sticky;
+  top: 4.2rem;
+  align-self: start;
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-bottom: 1.5rem;
+}
+
+.panel-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+}
+
+.panel-title {
+  margin: 0 0 0.65rem 0;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  margin-bottom: 0.65rem;
+}
+
+.slider-row:last-child {
+  margin-bottom: 0;
+}
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+/* Now Playing */
+.now-playing-box {
+  font-size: 0.84rem;
+}
+
+.now-playing-title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.progress-track {
+  height: 5px;
+  background: var(--bg-surface-elevated);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0.45rem 0;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.15s linear;
+}
+
+/* Debug HUD */
+.debug-grid {
+  display: grid;
+  gap: 0.42rem;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.debug-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.28rem;
+}
+
+.debug-key {
+  color: var(--text-muted);
+}
+
+.debug-val {
+  color: var(--text-primary);
+  text-align: right;
+  word-break: break-word;
+}
+
+.debug-list {
+  background: var(--bg-surface-elevated);
+  border-radius: 6px;
+  padding: 0.45rem 0.55rem;
+  color: var(--text-secondary);
+}
+
+.warning-banner {
+  background: rgba(240, 180, 76, 0.14);
+  border: 1px solid var(--warn);
+  color: var(--warn);
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.76rem;
+  margin-top: 0.45rem;
+}
+
+.warning-banner[hidden] {
+  display: none;
+}
+
+.url-config-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.url-config-group input[type="url"] {
+  width: 100%;
+  padding: 0.36rem 0.5rem;
+  font-size: 0.76rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+}
+
+@media (max-width: 960px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .hud-sidebar {
+    position: fixed;
+    left: 0.6rem;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    top: auto;
+    max-height: 46dvh;
+    z-index: 35;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .hud-sidebar.is-collapsed {
+    display: none;
+  }
+}
